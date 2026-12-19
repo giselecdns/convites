@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite interativo: Valentina 15 anos</title>
+<meta name="claude:search" content="Convite interativo de exemplo para uma festa de 15 anos, feito para abrir no celular. O convidado toca no envelope, ouve uma música de fundo, vê a contagem regressiva, a programação, o dress code, o mapa, confirma presença num formulário e escolhe um presente da lista. Visual de jardim noturno em ameixa, rosé e dourado, como um convite de casamento digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1330;--deep:#1c0b21;--card:#3a1d40;--rose:#f2c4cf;--gold:#e0b25a;--ink:#fbeff2;--soft:#d9bfd0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h2{font:600 34px/1.05 "Cormorant Garamond",serif;margin:0 0 14px;color:var(--rose)}
+p{margin:0 0 12px}
+a{color:inherit}
+section{padding:56px 20px;max-width:560px;margin:auto}
+.band{background:var(--deep)}
+.band>section{padding-block:56px}
+button,.btn{font:600 16px Jost,sans-serif;border:0;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.gold{background:var(--gold);color:#2a1330}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--soft)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+
+/* abertura */
+#capa{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#4a2350,#1c0b21 70%);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .9s,visibility .9s}
+#capa.off{opacity:0;visibility:hidden}
+.env{width:min(300px,80vw);aspect-ratio:1.45;position:relative;margin:0 auto 26px;filter:drop-shadow(0 18px 30px #0008)}
+.env .base{position:absolute;inset:0;background:#f4dde2;border-radius:8px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#ead0d6;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.env .seal{position:absolute;left:50%;top:52%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#8f2440;color:#f7d9a0;display:grid;place-items:center;font:34px "Pinyon Script",cursive;box-shadow:inset 0 0 0 4px #a8304f}
+#capa small{display:block;color:var(--soft);margin-top:14px;font-size:14px}
+
+/* topo */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#55285c 0,#2a1330 60%)}
+.hero svg.flores{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.hero .in{position:relative;max-width:520px}
+.pre{font:500 italic 20px "Cormorant Garamond",serif;color:var(--soft);margin-bottom:4px}
+.nome{font:clamp(76px,22vw,128px)/1 "Pinyon Script",cursive;color:var(--rose);margin:0;text-shadow:0 4px 30px #0007}
+.quinze{font:600 22px "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.06em;margin:6px 0 20px}
+.data{font:500 18px Jost;margin-bottom:26px}
+.data b{color:var(--gold);font-weight:600}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto 28px}
+.cd div{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:10px 4px}
+.cd b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--ink)}
+.cd span{font-size:13px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#som{position:fixed;right:14px;bottom:14px;z-index:10;width:52px;height:52px;padding:0;border-radius:50%;background:var(--gold);color:#2a1330;box-shadow:0 6px 18px #0006}
+#som svg{width:22px;height:22px}
+
+/* conteúdo */
+.carta{font:500 italic 21px/1.5 "Cormorant Garamond",serif;color:var(--ink)}
+.carta .ass{font:36px "Pinyon Script",cursive;color:var(--rose);font-style:normal;margin-top:6px}
+.prog{list-style:none;padding:0;margin:0;position:relative}
+.prog li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff18}
+.prog time{font:600 22px "Cormorant Garamond",serif;color:var(--gold)}
+.prog b{display:block;font-weight:600}
+.prog span{color:var(--soft);font-size:15px}
+.info{display:grid;gap:12px}
+.info div{background:var(--card);border-radius:16px;padding:16px 18px}
+.info b{color:var(--gold);display:block;font-weight:600;margin-bottom:2px}
+.cores{display:flex;gap:8px;margin-top:8px}
+.cores i{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff30}
+.local{background:var(--card);border-radius:20px;overflow:hidden}
+.local .mapa{height:150px;background:#24102a}
+.local .txt{padding:18px}
+
+/* formulário */
+form{display:grid;gap:14px}
+label{font-weight:500;display:grid;gap:6px}
+input,select,textarea{font:16px Jost,sans-serif;background:#ffffff10;color:var(--ink);border:1.5px solid #ffffff30;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+select option{color:#000}
+textarea{min-height:80px;resize:vertical}
+#ok{display:none;background:#e0b25a22;border:1px solid var(--gold);border-radius:14px;padding:14px 16px}
+#ok.on{display:block}
+.painel{background:#f6e9ee;color:#2a1330;border-radius:20px;padding:18px;margin-top:26px}
+.painel h3{margin:0 0 4px;font:600 22px "Cormorant Garamond",serif}
+.painel .tot{display:flex;gap:18px;margin:10px 0 12px}
+.painel .tot b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:#8f2440}
+.painel .tot span{font-size:13px;color:#6a4a5c}
+.painel ul{list-style:none;padding:0;margin:0;max-height:240px;overflow:auto}
+.painel li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #2a133018;font-size:15px}
+.painel li em{color:#6a4a5c;font-style:normal;white-space:nowrap}
+.nota{font-size:13px;color:var(--soft)}
+.painel .nota{color:#6a4a5c;margin:10px 0 0}
+
+/* presentes */
+.pres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pres div{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pres svg{width:34px;height:34px;color:var(--rose)}
+.pres b{font-weight:600;line-height:1.3}
+.pres span{color:var(--soft);font-size:14px}
+.pres button{min-height:44px;font-size:14px;padding:0 12px;margin-top:auto}
+.pres .dado{opacity:.6}
+.pres .dado button{background:#ffffff20;color:var(--soft)}
+footer{text-align:center;padding:34px 20px 90px;color:var(--soft);font-size:14px;background:var(--deep)}
+footer b{color:var(--rose)}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rev.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero .in{animation:flut 6s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<div id="capa" role="dialog" aria-label="Abrir convite">
+  <div>
+    <div class="env" aria-hidden="true"><div class="base"></div><div class="flap"></div><div class="seal">V</div></div>
+    <button class="gold" id="abrir">Toque para abrir o convite</button>
+    <small>Com música. Aumente o volume.</small>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="flores" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <g id="fl"><circle r="14" fill="#f2c4cf"/><circle r="14" cx="16" fill="#eab1c0"/><circle r="14" cx="8" cy="-13" fill="#f6d3db"/><circle r="14" cx="8" cy="13" fill="#e9a6b8"/><circle r="6" cx="8" fill="#e0b25a"/></g>
+      <g id="fo"><path d="M0 0 C 20 -20, 50 -10, 60 0 C 50 10, 20 20, 0 0Z" fill="#6e4a6e"/></g>
+    </defs>
+    <g opacity=".85">
+      <use href="#fo" transform="translate(-10 60) rotate(20)"/><use href="#fo" transform="translate(20 20) rotate(70) scale(.8)"/>
+      <use href="#fl" transform="translate(30 70) scale(1.4)"/><use href="#fl" transform="translate(80 30) scale(.9)"/>
+      <use href="#fo" transform="translate(410 740) rotate(200)"/><use href="#fo" transform="translate(380 790) rotate(250) scale(.8)"/>
+      <use href="#fl" transform="translate(350 730) scale(1.5)"/><use href="#fl" transform="translate(300 775) scale(.9)"/>
+      <use href="#fl" transform="translate(370 120) scale(.6)"/><use href="#fl" transform="translate(20 640) scale(.6)"/>
+    </g>
+    <g fill="#e0b25a">
+      <circle cx="120" cy="160" r="1.6"/><circle cx="300" cy="80" r="1.2"/><circle cx="340" cy="260" r="1.8"/><circle cx="60" cy="300" r="1.2"/>
+      <circle cx="200" cy="40" r="1.4"/><circle cx="90" cy="520" r="1.6"/><circle cx="320" cy="560" r="1.2"/><circle cx="240" cy="700" r="1.6"/>
+    </g>
+  </svg>
+  <div class="in">
+    <div class="pre">Você é nosso convidado especial para os</div>
+    <h1 class="nome">Valentina</h1>
+    <div class="quinze">15 anos</div>
+    <div class="data"><b>Sábado, 20 de março de 2027</b><br>às 20h · Espaço Jardim das Flores, Macaíba/RN</div>
+    <div class="cd" aria-label="Contagem regressiva">
+      <div><b id="d">0</b><span>dias</span></div>
+      <div><b id="h">0</b><span>horas</span></div>
+      <div><b id="m">0</b><span>min</span></div>
+      <div><b id="s">0</b><span>seg</span></div>
+    </div>
+    <div class="acts">
+      <a class="btn gold" href="#confirmar">Confirmar presença</a>
+      <a class="btn ghost" href="#local">Ver o local</a>
+    </div>
+  </div>
+</header>
+
+<section class="rev">
+  <h2>Um recado da Valentina</h2>
+  <p class="carta">Parece que foi ontem que eu soprava velinhas de 5 anos, e agora chegou a vez dos 15. Quero muito celebrar essa fase com as pessoas que fizeram parte da minha história até aqui. A sua presença vai deixar essa noite ainda mais especial.</p>
+  <div class="carta"><div class="ass">Valentina</div></div>
+</section>
+
+<div class="band"><section class="rev">
+  <h2>Programação</h2>
+  <ul class="prog" id="prog"></ul>
+</section></div>
+
+<section class="rev">
+  <h2>Antes de vir</h2>
+  <div class="info">
+    <div><b>Dress code: esporte fino</b>Pedimos que evite rosa claro e branco, que são as cores da debutante.
+      <div class="cores" aria-label="Cores sugeridas"><i style="background:#3a1d40"></i><i style="background:#8f2440"></i><i style="background:#e0b25a"></i><i style="background:#1e3a5f"></i><i style="background:#2f2f2f"></i></div></div>
+    <div><b>Estacionamento</b>O espaço tem estacionamento gratuito com manobrista.</div>
+    <div><b>Confirme até 10 de março</b>Assim a família consegue organizar mesas e buffet com carinho.</div>
+  </div>
+</section>
+
+<div class="band"><section class="rev" id="local">
+  <h2>Local</h2>
+  <div class="local">
+    <svg class="mapa" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" width="100%" aria-hidden="true">
+      <rect width="400" height="150" fill="#24102a"/>
+      <path d="M0 110 L400 70" stroke="#4a2a52" stroke-width="14"/><path d="M140 0 L190 150" stroke="#4a2a52" stroke-width="10"/><path d="M280 0 L300 150" stroke="#3a1f42" stroke-width="7"/>
+      <path d="M0 110 L400 70" stroke="#6b4a72" stroke-width="1.5" stroke-dasharray="8 8"/>
+      <circle cx="230" cy="78" r="24" fill="#e0b25a33"/>
+      <path d="M230 52 c-12 0 -20 9 -20 19 c0 14 20 32 20 32 s20 -18 20 -32 c0 -10 -8 -19 -20 -19z" fill="#e0b25a"/><circle cx="230" cy="71" r="7" fill="#24102a"/>
+    </svg>
+    <div class="txt">
+      <p><b>Espaço Jardim das Flores</b><br><span class="nota">Endereço de exemplo · Macaíba/RN</span></p>
+      <div class="acts" style="justify-content:flex-start">
+        <a class="btn gold" href="https://www.google.com/maps/search/?api=1&query=Maca%C3%ADba%20RN" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="btn ghost" href="https://waze.com/ul?q=Maca%C3%ADba%20RN" target="_blank" rel="noopener">Abrir no Waze</a>
+      </div>
+    </div>
+  </div>
+</section></div>
+
+<section class="rev" id="confirmar">
+  <h2>Confirme sua presença</h2>
+  <form id="rsvp">
+    <label>Seu nome completo<input id="rnome" name="nome" required autocomplete="name" placeholder="Ex.: Maria Souza"></label>
+    <label>Vai levar acompanhantes?
+      <select id="racomp" name="acomp"><option value="0">Só eu</option><option value="1">Eu + 1</option><option value="2">Eu + 2</option><option value="3">Eu + 3</option><option value="4">Eu + 4</option></select></label>
+    <label>Recado para a Valentina (opcional)<textarea id="rrecado" name="recado" placeholder="Deixe um carinho"></textarea></label>
+    <button class="gold" type="submit">Confirmar presença</button>
+  </form>
+  <div id="ok" role="status"></div>
+
+  <div class="painel">
+    <h3>Lista de confirmados</h3>
+    <div class="nota" style="margin:0;color:#6a4a5c">É o que a família acompanha em tempo real.</div>
+    <div class="tot"><div><b id="tc">0</b><span>confirmações</span></div><div><b id="tp">0</b><span>pessoas no total</span></div></div>
+    <ul id="lista"></ul>
+    <p class="nota">Nomes de exemplo. Neste exemplo a sua confirmação fica só no seu celular.</p>
+  </div>
+</section>
+
+<div class="band"><section class="rev">
+  <h2>Lista de presentes</h2>
+  <p class="nota" style="font-size:15px">Sua presença já é o maior presente. Se quiser presentear, escolha um item para ninguém repetir.</p>
+  <div class="pres" id="pres"></div>
+</section></div>
+
+<footer>Com carinho, família da Valentina<br><br>Convite feito pela <b>Zooom Creative</b> · @zooomcreative</footer>
+
+<button id="som" aria-label="Pausar música" title="Música"></button>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// contagem regressiva
+const alvo=new Date(2027,2,20,20,0,0);
+const tick=()=>{let t=Math.max(0,alvo-new Date());const D=Math.floor(t/864e5);t-=D*864e5;const H=Math.floor(t/36e5);t-=H*36e5;const M=Math.floor(t/6e4);const S=Math.floor((t-M*6e4)/1e3);$('d').textContent=D;$('h').textContent=H;$('m').textContent=M;$('s').textContent=S};
+tick();setInterval(tick,1000);
+
+// programação
+const prog=[['20h','Recepção','Boas-vindas e coquetel no jardim'],['21h','Entrada da debutante','Com a família e as damas'],['21h30','Valsa','Com o pai, o padrinho e os amigos'],['22h','Jantar','Buffet servido no salão'],['23h','Bolo e parabéns','Com homenagem em vídeo'],['23h30','Pista liberada','Até o fim da noite']];
+$('prog').innerHTML=prog.map(([h,t,d])=>`<li><time>${h}</time><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+
+// confirmados
+const exemplo=[['Ana Clara Medeiros',1],['Família Bezerra',3],['João Pedro Lima',0],['Rafaela e Bruno',1],['Tia Socorro',2],['Lucas Fernandes',0],['Beatriz Dantas',1]];
+let meus=ls.get('conv-val-rsvp',[]);
+const drawLista=()=>{const all=[...meus.map(x=>[x.n,x.a,1]),...exemplo];
+  $('tc').textContent=all.length;$('tp').textContent=all.reduce((s,x)=>s+1+(+x[1]),0);
+  $('lista').innerHTML=all.map(([n,a,meu])=>`<li><span>${esc(n)}${meu?' <b style="color:#8f2440">(você)</b>':''}</span><em>${+a?'+ '+(+a)+' acomp.':'sozinho(a)'}</em></li>`).join('')};
+drawLista();
+$('rsvp').addEventListener('submit',e=>{e.preventDefault();const n=$('rnome').value.trim();if(!n)return;const a=+$('racomp').value;const r=$('rrecado').value.trim();
+  meus.unshift({n,a,r,t:Date.now()});ls.set('conv-val-rsvp',meus);drawLista();
+  const msg=`Oi! Confirmo minha presença nos 15 anos da Valentina. Nome: ${n}. Acompanhantes: ${a}.${r?' Recado: '+r:''}`;
+  $('ok').innerHTML=`<b>Presença confirmada, ${esc(n.split(' ')[0])}!</b><br>A família já vê seu nome na lista. Se quiser, avise também pelo WhatsApp: <a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">enviar mensagem</a>.`;
+  $('ok').classList.add('on');e.target.reset();});
+
+// presentes
+const ico={copo:'<path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3zM12 15v5M8 21h8"/>',livro:'<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/>',perf:'<rect x="6" y="9" width="12" height="12" rx="3"/><path d="M10 9V6h4v3M12 3v3"/>',fone:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',bolsa:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',foto:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-3h3L15 7"/>'};
+const pres=[['bolsa','Bolsa transversal','Loja de exemplo'],['perf','Perfume floral','Loja de exemplo'],['fone','Fone sem fio','Loja de exemplo'],['livro','Box de livros','Loja de exemplo'],['foto','Câmera instantânea','Loja de exemplo'],['copo','Kit de skincare','Loja de exemplo']];
+let dados=ls.get('conv-val-pres',[2]);
+const drawPres=()=>{$('pres').innerHTML=pres.map(([i,n,l],k)=>{const d=dados.includes(k);return `<div class="${d?'dado':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ico[i]}</svg><b>${n}</b><span>${l}</span><button class="${d?'':'gold'}" data-k="${k}" ${d?'disabled':''}>${d?'Já escolhido':'Vou dar este'}</button></div>`}).join('')};
+drawPres();
+$('pres').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;dados.push(+b.dataset.k);ls.set('conv-val-pres',dados);drawPres()});
+
+// animação de entrada
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+// música (caixinha de música original, gerada no navegador)
+let ctx=null,tocando=false,timer=null,passo=0,mestre=null;
+const notas=[[72,64],[76,67],[79,72],[76,67],[74,65],[77,69],[81,74],[77,69],[72,64],[76,67],[84,72],[83,71],[81,65],[79,67],[77,62],[76,60]];
+const freq=m=>440*2**((m-69)/12);
+const nota=(m,t,vol,dur)=>{const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o2.type='sine';o.frequency.value=freq(m);o2.frequency.value=freq(m)*3;const g2=ctx.createGain();g2.gain.value=.12;o2.connect(g2).connect(g);o.connect(g);g.connect(mestre);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)};
+const agenda=()=>{const bt=.42;while(proximo<ctx.currentTime+.6){const [a,b]=notas[passo%notas.length];nota(a,proximo,.22,1.6);if(passo%2===0)nota(b-12,proximo,.12,2.4);if(passo%4===0)nota(b-24,proximo,.09,3.2);proximo+=bt;passo++}};
+let proximo=0;
+const iconPlay='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',iconPause='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const setBtn=()=>{$('som').innerHTML=tocando?iconPause:iconPlay;$('som').setAttribute('aria-label',tocando?'Pausar música':'Tocar música')};
+const play=async()=>{try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();mestre=ctx.createGain();mestre.gain.value=.7;const d=ctx.createDelay();d.delayTime.value=.28;const fb=ctx.createGain();fb.gain.value=.25;mestre.connect(ctx.destination);mestre.connect(d);d.connect(fb).connect(d);d.connect(ctx.destination)}await ctx.resume();proximo=ctx.currentTime+.1;tocando=true;timer=setInterval(agenda,150);agenda()}catch(e){tocando=false}setBtn()};
+const pause=()=>{tocando=false;clearInterval(timer);ctx&&ctx.suspend();setBtn()};
+$('som').addEventListener('click',()=>tocando?pause():play());
+setBtn();
+$('abrir').addEventListener('click',()=>{$('capa').classList.add('off');play()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
